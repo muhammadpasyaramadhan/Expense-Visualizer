@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Expense &amp; Budget Visualizer</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="app-header">
+      <h1>Pengeluaran Harian</h1>
+    </header>
+
+    <section class="balance-card" aria-label="Total balance">
+      <p class="balance-label">Total Balance</p>
+      <p class="balance-value" id="balanceValue">Rp0</p>
+      <p class="balance-spent" id="balanceSpent">Terpakai Rp0 dari Rp0</p>
+      <div class="budget-row">
+        <label for="budgetInput">Anggaran awal</label>
+        <input type="number" id="budgetInput" min="0" step="1000" inputmode="numeric" />
+      </div>
+    </section>
+
+    <section class="form-card" aria-label="Form tambah transaksi">
+      <h2>Tambah Transaksi</h2>
+      <form id="transactionForm" novalidate>
+        <div class="field">
+          <label for="itemName">Nama Item</label>
+          <input type="text" id="itemName" name="itemName" placeholder="cth. Makan siang" autocomplete="off" />
+        </div>
+        <div class="field">
+          <label for="itemAmount">Jumlah (Rp)</label>
+          <input type="number" id="itemAmount" name="itemAmount" min="1" step="1" inputmode="numeric" placeholder="cth. 25000" />
+        </div>
+        <div class="field">
+          <label for="itemCategory">Kategori</label>
+          <select id="itemCategory" name="itemCategory">
+            <option value="">-- Pilih kategori --</option>
+            <option value="Food">Food</option>
+            <option value="Transport">Transport</option>
+            <option value="Fun">Fun</option>
+          </select>
+        </div>
+        <p class="form-error" id="formError" role="alert" hidden></p>
+        <button type="submit" class="btn-add">Tambah</button>
+      </form>
+    </section>
+
+    <section class="chart-card" aria-label="Grafik pengeluaran per kategori">
+      <h2>Distribusi Pengeluaran</h2>
+      <div class="chart-wrap">
+        <canvas id="pieChart" width="360" height="360" role="img"
+          aria-label="Diagram pie pengeluaran per kategori"></canvas>
+        <ul class="legend" id="chartLegend"></ul>
+      </div>
+    </section>
+
+    <section class="list-card" aria-label="Daftar transaksi">
+      <h2>Riwayat Transaksi</h2>
+      <ul class="transaction-list" id="transactionList"></ul>
+      <p class="empty-state" id="emptyState" hidden>Belum ada transaksi.</p>
+    </section>
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
